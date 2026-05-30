@@ -1,0 +1,15 @@
+CHECKLIST UJI CEPAT V5 — WIB
+============================
+
+[ ] Upload file terbaru ke GitHub Pages.
+[ ] Tempel google-apps-script.gs terbaru ke Apps Script.
+[ ] Jalankan fungsi setupWIB satu kali dari editor Apps Script.
+[ ] Deploy ulang Apps Script sebagai Web App.
+[ ] Login admin dan buka dashboard.
+[ ] Pastikan log aktivitas menampilkan jam dengan label WIB.
+[ ] Pastikan waktu submit pada tabel hasil menampilkan label WIB.
+[ ] Submit satu ujian demo dan cek sheet Hasil PMB.
+[ ] Pastikan kolom Mulai dan Submit tampil seperti 30/05/2026 20:15:00 WIB.
+[ ] Cek sheet Aktivitas PMB dan pastikan Timestamp memakai WIB.
+[ ] Export CSV dan pastikan tersedia kolom startedAtWIB dan submittedAtWIB.
+[ ] Pastikan timer ujian tetap berjalan normal setelah refresh halaman.

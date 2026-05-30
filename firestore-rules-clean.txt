@@ -1,0 +1,106 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function userDoc() {
+      return get(userPath(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && userDoc().data.role == "admin";
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow update: if isAdmin();
+      allow create, delete: if false;
+    }
+
+    match /presence/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if signedIn()
+        && (isOwner(userId) || isAdmin() || request.resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin() || isOwner(userId);
+    }
+
+    match /examLogs/{logId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+
+
+    match /packageLocks/{userId} {
+      // Satu peserta hanya boleh membuat satu lock paket untuk UID-nya sendiri.
+      allow create: if signedIn()
+        && userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.examPackageLock in ["arabic_math", "english_math"];
+
+      // Peserta boleh update metadata lock yang sama, tetapi tidak boleh mengganti paket.
+      allow update: if signedIn()
+        && userId == request.auth.uid
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.examPackageLock == resource.data.examPackageLock;
+
+      allow read: if isAdmin()
+        || (signedIn() && userId == request.auth.uid);
+
+      allow delete: if isAdmin();
+    }
+
+    match /examSessions/{sessionId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.userId == request.auth.uid
+          && resource.data.status != "submitted"
+          && request.resource.data.userId == request.auth.uid
+        );
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow delete: if isAdmin();
+    }
+
+    match /examResults/{resultId} {
+      // Peserta hanya boleh membuat hasil pertama kali.
+      // Update hasil oleh peserta ditutup agar submit dobel dari device lain tidak menimpa hasil pertama.
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow update: if isAdmin();
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,45 @@
+CHECKLIST UJI CEPAT — PMB STIPI MAGHFIRAH V4
+=============================================
+
+Lakukan uji ini setelah file GitHub Pages dan Google Apps Script terbaru diunggah.
+Gunakan akun demo, lalu cek melalui HP dan laptop.
+
+A. Login dan pilihan paket
+[ ] Login peserta dari HP dan laptop berjalan normal.
+[ ] Klik Pilihan 1 hanya memproses satu kali dan membuka Bahasa Arab + Matematika.
+[ ] Klik Pilihan 2 hanya memproses satu kali dan membuka Bahasa Inggris + Matematika.
+[ ] Setelah paket dipilih, peserta tidak dapat berpindah ke paket lain setelah logout/login ulang.
+
+B. Stabilitas pengerjaan
+[ ] Jawab soal secara cepat pada HP; layar tetap dapat digeser dan tombol jawaban responsif.
+[ ] Refresh halaman saat mengerjakan; jawaban dan posisi ujian tetap dapat dipulihkan.
+[ ] Navigasi soal dapat digunakan tanpa tersendat pada HP dan laptop.
+
+C. Tombol submit
+[ ] Pada soal nomor 1–49, tombol Submit Ujian tidak tampil.
+[ ] Pada soal nomor 50, tombol Submit Ujian tampil.
+[ ] Submit otomatis saat waktu habis tetap berjalan meskipun peserta belum berada di nomor 50.
+
+D. Dashboard admin
+[ ] Bagian Peserta Aktif menampilkan kartu peserta aktif.
+[ ] Pada desktop lebar, tampil maksimal 10 kartu per baris.
+[ ] Kartu peserta aktif terurut berdasarkan nomor ujian.
+[ ] Tabel monitor rinci masih dapat digunakan untuk pengecekan detail.
+
+E. Reset per mata pelajaran
+[ ] Pilih satu peserta, lalu klik Reset Bahasa Arab / Bahasa Inggris / Matematika.
+[ ] Peserta refresh atau login ulang dan dapat mengerjakan ulang hanya mapel yang di-reset.
+[ ] Paket peserta tetap terkunci; reset mapel tidak membuka paket lain.
+[ ] Hasil lama mapel yang di-reset terhapus dari Firebase dan tidak muncul kembali dari Google Sheets.
+
+F. Reset penuh
+[ ] Reset ujian penuh tetap dapat digunakan bila peserta memang perlu mengulang pilihan paket dari awal.
+
+CATATAN DEPLOY
+==============
+1. Ganti seluruh file GitHub Pages dengan versi terbaru.
+2. Tempel google-apps-script.gs terbaru pada project Apps Script rekap.
+3. Pada Apps Script buka Project Settings → Script Properties.
+4. Isi ADMIN_PASSWORD dengan nilai yang sama persis dengan adminPassword pada config.js.
+5. Deploy ulang Web App Apps Script dan pastikan sheetsWebAppUrl pada config.js sesuai URL deploy terbaru.
+6. Gunakan hard refresh browser: Ctrl+F5 pada laptop; hapus cache atau buka tab samaran pada HP.
