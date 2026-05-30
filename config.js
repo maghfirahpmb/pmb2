@@ -1,6 +1,6 @@
 window.PMB_CONFIG = {
   // Isi dengan Web App URL Google Apps Script setelah deploy.
-  sheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbzD9rB4k5Q66aqq9QHtXscdyLLjgtM0yzj-uCech8q4wbdIvPXF3c8MTWYqo4Vbdwxj/exec",
+  sheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbwGeXKZHPAnR0vScl5xTEYFobKgsRRtogizHixilKpIgVhlQxWkLtnvXNLh0FAadqMJ/exec",
 
   // WAJIB disamakan dengan Script Property ADMIN_PASSWORD di Google Apps Script.
   // Dipakai admin dashboard untuk menghapus rekap mapel yang di-reset dari Google Sheets.
